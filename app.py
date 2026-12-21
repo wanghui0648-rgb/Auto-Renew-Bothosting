@@ -267,6 +267,12 @@ def solve_turnstile(sb, timeout=90, tag="Turnstile", first_wait=8) -> bool:
         if time.time() >= next_click:
             clicks += 1
             print(f"🖱️ 第 {clicks} 次点击 Turnstile 验证框...")
+            try:
+                print("🖱️ SeleniumBase uc_gui_click_captcha ...")
+                sb.uc_gui_click_captcha()
+                time.sleep(3)
+            except Exception as e:
+                print(f"⚠️ uc_gui_click_captcha 出错: {e}")
             click_turnstile(sb)
             next_click = time.time() + 10 + random.uniform(0, 3)
         time.sleep(2)
@@ -350,7 +356,7 @@ def main():
     PROXY_SERVER = os.environ.get("PROXY_SERVER", "").strip() or "http://127.0.0.1:1080"
     HEADLESS = os.environ.get("HEADLESS", "false").lower() == "true" 
 
-    sb_kwargs = {"uc": True, "headless": HEADLESS, "locale_code": "en-US"}
+    sb_kwargs = {"uc": True, "headless": HEADLESS, "locale_code": "en-US", "incognito": True}
 
     if IS_PROXY:
         print(f"🔗 挂载代理: {PROXY_SERVER}")
