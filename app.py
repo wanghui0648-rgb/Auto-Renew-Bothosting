@@ -423,7 +423,8 @@ def main():
 
         if not login_ok:
             send_telegram_message(format_notification("❌ 登录失败", error="Password 登录失败"))
-            return
+            print("❌ 登录失败（未到达 /dash/billings），退出码 1")
+            sys.exit(1)
 
         # 提取当前到期日期
         sb.sleep(3)
@@ -473,7 +474,7 @@ def main():
             except Exception as e:
                 print(f"❌ 点击外部按钮失败: {e}")
                 send_telegram_message(format_notification("❌ 续期失败", error="点击外部续期按钮出错"))
-                return
+                sys.exit(1)
 
             # 处理弹窗中的 Turnstile
             turnstile_passed = True  # 未检测到 Turnstile 时视为无需验证
@@ -494,7 +495,7 @@ def main():
             if not turnstile_passed:
                 print("❌ Turnstile 验证最终未通过，脚本退出")
                 send_telegram_message(format_notification("❌ 续期失败", error="Turnstile 验证未通过"))
-                return
+                sys.exit(1)
 
             # 点击续期按钮
             print("⏳ 等待续期按钮可用并点击...")
@@ -553,6 +554,7 @@ def main():
                             expiry_date=current_expiry or "（未获取到）"
                         )
                     )
+                    sys.exit(1)
 
         else:
             if countdown_text:
@@ -574,6 +576,7 @@ def main():
                         expiry_date=current_expiry or "（未获取到）"
                     )
                 )
+                sys.exit(1)
 
         print("🏁 脚本执行完毕")
 
