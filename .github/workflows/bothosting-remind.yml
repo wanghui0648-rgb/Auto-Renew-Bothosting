@@ -1,0 +1,18 @@
+name: Bot-Hosting 续期微信提醒
+
+on:
+  schedule:
+    - cron: '0 14 */3 * *' # 每 3 天 UTC 14:00（多伦多冬令时约 09:00）
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send WeChat reminder via ServerChan
+        env:
+          SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: |
+          curl -sS -X POST "https://sctapi.ftqq.com/${SENDKEY}.send" \
+            -d "title=Bot-Hosting 该手动续期啦" \
+            -d "desp=免费版每 4 天需续期一次，记得今天打开面板续期。"
